@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  haX.baby 404 Hackathon, "The Last Transmission" (File 04-A, Haunted)
+  Original work made during the sprint window.
+  Assets: none external. No fonts, images, libraries or trackers; the favicon is an inline SVG.
+  AI disclosure: layout, copy, translations (Hindi, Tamil) and code drafted with Claude (Anthropic); reviewed and edited by the builder.
+  IMPORTANT: assets use ABSOLUTE paths (/lost.css, /lost.js, /sw.js) so they still load on nested 404s like /a/b/c.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 · The Last Transmission</title>
+    <meta name="description" content="This page is off the air. Tune the receiver to hear the last broadcast, or walk the signal home.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#12090c">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312090c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5c61'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./lost.css">
+</head>
+
+<body>
+    <a class="skip" href="#home" data-i18n="skip">Skip to the way home</a>
+
+    <div class="wrap">
+        <header class="masthead">
+            <span class="call">WLST · 94.1</span>
+            <div class="langs" role="group" aria-label="Language · भाषा · மொழி">
+                <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button>
+                <button type="button" data-lang="ta" lang="ta" aria-pressed="false">த</button>
+            </div>
+            <span class="offair" data-i18n="offair">OFF AIR</span>
+        </header>
+
+        <main class="grid">
+            <!-- LEFT: plain-language answer. Readable and actionable with zero interaction. -->
+            <section class="lede" aria-labelledby="title">
+                <p class="code" aria-hidden="true">404</p>
+                <h1 id="title" data-i18n="title">This frequency went quiet.</h1>
+                <p class="explain">
+                    <span data-i18n="e1">Nothing lives at</span>
+                    <code class="path" id="lostPath">this address</code><span data-i18n="e2">. The page was moved, removed, or never existed, and the station that carried it has signed off. The way back still works.</span>
+                </p>
+
+                <p id="guess" class="guess" hidden></p>
+
+                <div class="cta" id="home">
+                    <a class="home" href="/"><span data-i18n="cta">Take me home</span> <span aria-hidden="true">→</span></a>
+                    <span class="beacon" aria-hidden="true">
+            <i class="lamp" id="lamp"></i>
+            <span class="morse">···· ––– –– ·</span>
+                    </span>
+                </div>
+                <p class="sub" data-i18n="sub">Or tune the receiver and hear what the night operator left behind.</p>
+
+                <p class="meta">
+                    <button class="rec" id="rec" type="button" aria-label="Recording indicator"></button>
+                    <span data-i18n="meta">Recording since 04:17</span> · <span id="clock" aria-hidden="true">00:00</span>
+                </p>
+                <p id="secret" class="secret" hidden></p>
+            </section>
+
+            <!-- RIGHT: the receiver -->
+            <section class="rx" id="rx" aria-labelledby="rxTitle">
+                <h2 id="rxTitle" class="visually-hidden" data-i18n="rxTitle">Radio receiver</h2>
+
+                <div class="screen" id="screen">
+                    <canvas id="static" width="192" height="108" aria-hidden="true"></canvas>
+                    <!-- Sound-reactive black-and-white haze: only visible while Sound is on -->
+                    <div class="hush" id="hush" aria-hidden="true"><canvas id="hushCv" width="64" height="36"></canvas></div>
+                    <div class="log" id="log" aria-hidden="true"></div>
+                    <p class="ghost" id="ghost" hidden></p>
+                </div>
+
+                <canvas class="scope" id="scope" width="480" height="84" aria-hidden="true"></canvas>
+
+                <div class="readout">
+                    <output class="freq" id="freq" for="dial">94.1 MHz</output>
+                    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+                </div>
+
+                <div class="dial">
+                    <div class="track" id="track">
+                        <span class="wear" id="wear" aria-hidden="true"></span>
+                        <div class="labels" id="labels" aria-hidden="true"></div>
+                        <label class="visually-hidden" for="dial" data-i18n="dialLabel">Tuning frequency</label>
+                        <input id="dial" type="range" min="880" max="1080" step="1" value="940">
+                    </div>
+                </div>
+
+                <p class="hintline" id="status" role="status" aria-live="polite">Static. Turn the dial slowly. Arrow keys work too.</p>
+
+                <div class="controls">
+                    <button type="button" id="hint" data-i18n="hint">Which way?</button>
+                    <button type="button" id="auto" data-i18n="auto">Tune it for me</button>
+                    <button type="button" id="sound" aria-pressed="false">Sound: off</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Plain-language explainer: real answers for someone who is lost. English is server-rendered; JS swaps languages. -->
+        <section class="notes" aria-label="About 404 errors">
+            <div class="note">
+                <h2 data-i18n="causesTitle">Common Causes</h2>
+                <ul id="causesList">
+                    <li><strong>Mistyped URLs:</strong> A spelling error, extra slash, or wrong character in the address bar.</li>
+                    <li><strong>Deleted or moved pages:</strong> Content was removed or moved to a new address without a redirect.</li>
+                    <li><strong>Broken links:</strong> A link on this site or another points to an address that is outdated or no longer exists.</li>
+                </ul>
+            </div>
+            <div class="note">
+                <h2 data-i18n="termsTitle">Related Terms &amp; Synonyms</h2>
+                <ul id="termsList">
+                    <li><strong>Broken link / dead link:</strong> A link that leads to a 404 page instead of working content.</li>
+                    <li><strong>Page not found:</strong> The plain-English message that goes with the 404 code.</li>
+                    <li><strong>Soft 404:</strong> A page that says "not found" to visitors but wrongly returns 200 OK to browsers and search engines. (This page is a real 404.)</li>
+                    <li><strong>410 Gone:</strong> A status code for a page that was removed permanently, not just missing.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Optional games. Closed by default so the first screen stays focused on getting home. -->
+        <details class="arcade" id="arcade">
+            <summary data-i18n="arcadeTitle">While you wait: the station arcade</summary>
+            <div class="arcade-body">
+                <p class="arcade-note" data-i18n="arcadeNote">Optional. Nothing here changes your way home.</p>
+
+                <div class="tabs" role="tablist" aria-label="Games">
+                    <button type="button" role="tab" id="tab-pong" aria-controls="panel-pong" aria-selected="true" data-i18n="tabPong">Ghost Pong</button>
+                    <button type="button" role="tab" id="tab-echo" aria-controls="panel-echo" aria-selected="false" tabindex="-1" data-i18n="tabEcho">Morse Echo</button>
+                    <button type="button" role="tab" id="tab-needle" aria-controls="panel-needle" aria-selected="false" tabindex="-1" data-i18n="tabNeedle">Needle Lock</button>
+                </div>
+
+                <!-- 1. Ghost Pong -->
+                <div class="panel" id="panel-pong" role="tabpanel" aria-labelledby="tab-pong">
+                    <p class="help" data-i18n="pongHelp">Beat the ghost to 5. Move with ↑ ↓ or W / S, or drag on the screen.</p>
+                    <p class="gstat" id="pongScore" aria-live="polite"></p>
+                    <canvas id="pong" width="480" height="270" tabindex="0" aria-label="Ghost Pong"></canvas>
+                    <div class="gcontrols"><button type="button" id="pongStart">Start</button></div>
+                </div>
+
+                <!-- 2. Morse Echo -->
+                <div class="panel" id="panel-echo" role="tabpanel" aria-labelledby="tab-echo" hidden>
+                    <p class="help" data-i18n="echoHelp">Watch the lamp, then repeat the pattern. Dot = tap “.” or Z. Dash = tap “-” or X.</p>
+                    <div class="echo-stage">
+                        <i class="echo-lamp" id="echoLamp" aria-hidden="true"></i>
+                        <div>
+                            <p class="gstat" id="echoStatus" role="status" aria-live="polite"></p>
+                            <p class="gstat dim" id="echoBest"></p>
+                        </div>
+                    </div>
+                    <div class="gcontrols">
+                        <button type="button" id="echoDot" data-i18n="dotBtn" disabled>Dot</button>
+                        <button type="button" id="echoDash" data-i18n="dashBtn" disabled>Dash</button>
+                        <button type="button" id="echoStart">Start</button>
+                    </div>
+                </div>
+
+                <!-- 3. Needle Lock -->
+                <div class="panel" id="panel-needle" role="tabpanel" aria-labelledby="tab-needle" hidden>
+                    <p class="help" data-i18n="needleHelp">Stop the needle inside the green zone. Press Space or the Lock button. 5 rounds.</p>
+                    <div class="needle-track" aria-hidden="true">
+                        <i class="needle-zone" id="needleZone" style="left:35%;width:30%"></i>
+                        <i class="needle-pin" id="needlePin" style="left:50%"></i>
+                    </div>
+                    <p class="gstat" id="needleStatus" role="status" aria-live="polite"></p>
+                    <p class="gstat dim" id="needleScore"></p>
+                    <div class="gcontrols">
+                        <button type="button" id="needleLock" data-i18n="lockBtn" disabled>Lock</button>
+                        <button type="button" id="needleStart">Start</button>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <noscript>
+      <p class="noscript">
+        The receiver needs JavaScript. Last broadcast: “The road you followed was taken off the map. Nobody is angry.
+        The door marked HOME is still unlocked.” <a href="/">Go home</a> ·
+        <a href="/" lang="hi">घर जाइए</a> · <a href="/" lang="ta">வீட்டிற்குச் செல்லுங்கள்</a>
+      </p>
+    </noscript>
+
+        <footer class="foot">
+            <span>Station WLST · off air</span>
+            <a href="/">Home</a>
+        </footer>
+    </div>
+
+    <script src="./lost.js" defer></script>
+    <script src="./games.js" defer></script>
+</body>
+
+</html>
